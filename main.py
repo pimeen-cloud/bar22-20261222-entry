@@ -17,7 +17,9 @@ per symbol. Two things are decided from those scores:
    tape as bull, neutral or bear. A new regime must persist for four
    consecutive bars before it takes effect, which keeps one noisy
    hour from flipping the whole book. The regime sets total exposure:
-   98% of equity in a bull tape, 65% neutral, 15% bear (mostly cash).
+   98% of equity in a bull tape, 65% neutral, 20% bear (mostly cash,
+   but never fully out: a small invested sleeve keeps the bot
+   participating if the bear read is wrong).
 
 2. Symbol weights. Inside the exposure budget, weight tilts toward
    the strongest trends: weight is proportional to exp(0.8 * score),
@@ -29,7 +31,7 @@ exposure is scaled to 60%; at 6% below peak, to 30%. The guard
 relaxes back in steps as equity recovers toward the peak, so a bad
 patch cuts risk without locking the bot out of the recovery.
 
-Orders are only sent when a position is at least 4% of equity away
+Orders are only sent when a position is at least 2.5% of equity away
 from its target, and weights are recomputed on a confirmed regime
 change, a guard change, or once a day. That keeps turnover (and the
 10 bps fee plus slippage on every fill) low over a 72-hour window.
@@ -43,11 +45,11 @@ FAST = 8
 SLOW = 24
 VOL_SPAN = 12
 CONFIRM_BARS = 4
-EXPOSURE = {"bull": 0.98, "neu": 0.65, "bear": 0.15}
+EXPOSURE = {"bull": 0.98, "neu": 0.65, "bear": 0.20}
 TILT = 0.8
 WEIGHT_FLOOR = 0.15
 MAX_WEIGHT = 0.235
-BAND = 0.04
+BAND = 0.025
 REBALANCE_EVERY = 24
 DD_SOFT = 0.03
 DD_HARD = 0.06

@@ -16,7 +16,9 @@ Pure Python standard library, no network, no randomness.
 - SOL's score plus market breadth (share of symbols with fast EMA
   above slow EMA) classify the tape as bull, neutral, or bear. A new
   regime must hold for four consecutive bars before it takes effect.
-  Total exposure follows the regime: 98% bull, 65% neutral, 15% bear.
+  Total exposure follows the regime: 98% bull, 65% neutral, 20% bear
+  (mostly cash, but a small sleeve stays invested in case the bear
+  read is wrong).
 - Inside the exposure budget, weights tilt toward the strongest
   trends (proportional to `exp(0.8 * score)`, floored, capped at
   23.5% of equity per symbol).
@@ -24,7 +26,7 @@ Pure Python standard library, no network, no randomness.
   6% below peak scales it to 30%. The guard relaxes in steps as
   equity recovers, cutting risk in a bad patch without locking the
   bot out of the rebound.
-- Orders only fire when a position is 4%+ of equity from target, and
+- Orders only fire when a position is 2.5%+ of equity from target, and
   weights recompute on a confirmed regime/guard change or daily, so
   turnover and fees stay low over a short window.
 
@@ -34,10 +36,11 @@ Pure Python standard library, no network, no randomness.
 10,000 USDC paper capital, fills at next bar's open with 5 bps
 slippage, pool-depth price impact, and 10 bps fees):
 
-- Bot: **-77.52 USDC** net PnL, 0.78% max drawdown, 8 trades
+- Bot: **-152.13 USDC** net PnL, 2.32% max drawdown, 17 trades
 - Equal-weight buy-and-hold: **-869.33 USDC** net PnL
-- Rolling 72-hour windows (65): bot median -96.65 USDC vs
-  buy-and-hold median -360.68 USDC; bot ahead in 55% of windows
+- Rolling 72-hour windows (65): bot median -97.83 USDC vs
+  buy-and-hold median -360.68 USDC; bot ahead in 58% of windows,
+  with at least 8 trades in every window
 
 The dev window was a broad downtrend, so the edge there came mostly
 from staying in cash under a bear regime. That says little about a
